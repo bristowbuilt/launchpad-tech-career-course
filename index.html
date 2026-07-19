@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1120" />
+    <meta name="description" content="A phone-first, four-week course for becoming a customer-facing technical generalist." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Launchpad · Tech Career Course</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Launchpad home">
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span>launchpad</span>
+        </a>
+        <button class="icon-button" id="installButton" type="button" hidden aria-label="Install this app">
+          <span aria-hidden="true">↓</span><span class="install-label">Install</span>
+        </button>
+      </header>
+
+      <section class="hero" id="top">
+        <div class="eyebrow">30-day technical career foundation</div>
+        <h1>Learn the language of modern software.</h1>
+        <p>Build one useful app, learn the tools behind it, and create proof that you can solve technical business problems.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#today">Start today <span aria-hidden="true">→</span></a>
+          <button class="button button-quiet" id="openInstallHelp" type="button">Install on phone</button>
+        </div>
+      </section>
+
+      <section class="progress-card" aria-labelledby="progressHeading">
+        <div>
+          <p class="eyebrow" id="progressHeading">Your momentum</p>
+          <p class="progress-copy"><strong id="completedCount">0</strong> of 30 sessions complete <span id="streakText"></span></p>
+        </div>
+        <div class="progress-ring" id="progressRing" aria-label="0 percent complete"><span id="progressPercent">0%</span></div>
+      </section>
+
+      <nav class="quick-nav" aria-label="Course navigation">
+        <a href="#today">Today</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#toolkit">Toolkit</a>
+      </nav>
+
+      <section id="today" class="section today-section" aria-labelledby="todayHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Pick up where you left off</p>
+            <h2 id="todayHeading">Today’s session</h2>
+          </div>
+          <span class="week-pill" id="todayWeek">Week 1</span>
+        </div>
+        <article class="today-card" id="todayCard"></article>
+      </section>
+
+      <section id="curriculum" class="section" aria-labelledby="curriculumHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The curriculum</p>
+            <h2 id="curriculumHeading">Four weeks. One portfolio.</h2>
+          </div>
+        </div>
+        <div class="week-tabs" id="weekTabs" role="tablist" aria-label="Choose a course week"></div>
+        <div class="lesson-list" id="lessonList"></div>
+      </section>
+
+      <section id="toolkit" class="section toolkit" aria-labelledby="toolkitHeading">
+        <p class="eyebrow">Use these, not ten other courses</p>
+        <h2 id="toolkitHeading">Your simple toolkit</h2>
+        <div class="tool-grid">
+          <a class="tool-card" href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noreferrer"><span>01</span><strong>MDN Learn</strong><small>HTML, CSS & JavaScript</small></a>
+          <a class="tool-card" href="https://skills.github.com/" target="_blank" rel="noreferrer"><span>02</span><strong>GitHub Skills</strong><small>Version control & project sharing</small></a>
+          <a class="tool-card" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noreferrer"><span>03</span><strong>Python docs</strong><small>Automation fundamentals</small></a>
+          <a class="tool-card" href="https://learning.postman.com/docs/getting-started/quick-start/" target="_blank" rel="noreferrer"><span>04</span><strong>Postman</strong><small>APIs in the real world</small></a>
+        </div>
+      </section>
+
+      <section class="section finish-line" aria-labelledby="finishHeading">
+        <p class="eyebrow">Day 30 finish line</p>
+        <h2 id="finishHeading">You’ll have evidence—not just notes.</h2>
+        <ul class="deliverables">
+          <li>A deployed Job Search Command Center</li>
+          <li>A GitHub repository with meaningful commits</li>
+          <li>A Python script that summarizes CSV data</li>
+          <li>Five basic SQL queries</li>
+          <li>A 3-minute demo explaining your project</li>
+        </ul>
+      </section>
+    </main>
+
+    <dialog id="lessonDialog" class="lesson-dialog">
+      <button class="dialog-close" id="closeDialog" type="button" aria-label="Close lesson">×</button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <dialog id="installDialog" class="install-dialog">
+      <button class="dialog-close" id="closeInstallDialog" type="button" aria-label="Close install help">×</button>
+      <p class="eyebrow">Install launchpad</p>
+      <h2>Keep the course on your home screen.</h2>
+      <div class="install-instructions">
+        <div><span>iPhone / iPad</span><p>Open this site in Safari, tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.</p></div>
+        <div><span>Android</span><p>Open in Chrome, tap the menu, then choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p></div>
+      </div>
+    </dialog>
+
+    <template id="lessonTemplate">
+      <article class="lesson-row">
+        <button class="lesson-open" type="button">
+          <span class="lesson-check" aria-hidden="true"></span>
+          <span class="lesson-summary"><small></small><strong></strong><em></em></span>
+          <span class="lesson-arrow" aria-hidden="true">→</span>
+        </button>
+      </article>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>
